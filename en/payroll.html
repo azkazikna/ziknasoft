@@ -1,0 +1,184 @@
+<!doctype html>
+<!-- Dibuat otomatis dari ../payroll.html. Ubah halaman itu dan src/en.json, lalu jalankan: npm run build -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll software: overtime, BPJS, PPh 21, payslips | ZiknaSoft</title>
+<meta name="description" content="Payroll software that calculates attendance, overtime, allowances, BPJS, PPh 21, and employee payslips. Try the overtime calculator here.">
+<!-- SEO otomatis dari src/seo.js, jangan diubah di sini -->
+<meta name="keywords" content="payroll software indonesia, overtime calculation, payslip, bpjs, pph 21">
+<meta name="author" content="PT Laksana Digital Utama">
+<meta name="application-name" content="ZiknaSoft">
+<meta name="apple-mobile-web-app-title" content="ZiknaSoft">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../logo/ikon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZiknaSoft">
+<meta property="og:title" content="Payroll software: overtime, BPJS, PPh 21, payslips | ZiknaSoft">
+<meta property="og:description" content="Payroll software that calculates attendance, overtime, allowances, BPJS, PPh 21, and employee payslips. Try the overtime calculator here.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payroll software: overtime, BPJS, PPh 21, payslips | ZiknaSoft">
+<meta name="twitter:description" content="Payroll software that calculates attendance, overtime, allowances, BPJS, PPh 21, and employee payslips. Try the overtime calculator here.">
+<!-- /SEO -->
+<meta name="theme-color" content="#0A56AD">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="../logo/ziknasoft-ikon-biru.svg" type="image/svg+xml">
+<link rel="preload" href="../huruf/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../js/situs.js" defer></script>
+</head>
+<body class="draf">
+<a class="lewati" href="#isi">Skip to content</a>
+<div class="bilah-draf draf-saja"><div class="wadah">Draft: yellow text, feature lists, and all photos are still examples.</div></div>
+<header class="kepala">
+  <div class="wadah">
+    <a class="logo" href="index.html"><img src="../logo/ziknasoft-logo-biru.svg" alt="ZiknaSoft, go to home page" width="217" height="44"></a>
+    <button class="buka-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <nav class="menu" id="menu" aria-label="Main menu" data-lenis-prevent>
+      <ul>
+        <li><a href="tentang.html">About us</a></li>
+        <li class="grup">
+          <button type="button" aria-expanded="false" aria-controls="menu-aplikasi">Applications</button>
+          <div class="sub" id="menu-aplikasi"><ul>
+            <li><a href="kawasan-berikat.html">Bonded zone</a></li>
+            <li><a href="payroll.html" aria-current="page">Payroll</a></li>
+            <li><a href="accounting.html">Accounting</a></li>
+          </ul></div>
+        </li>
+        <li><a href="harga.html">Pricing</a></li>
+      </ul>
+      <a class="bahasa" href="../payroll.html" hreflang="id" aria-label="EN, switch to Indonesian">EN <img src="../gambar/bendera-en.svg" alt="" width="18" height="18"></a>
+      <a class="tombol garis" href="kontak.html">Book a demo</a>
+    </nav>
+  </div>
+</header>
+<main id="isi">
+<section class="kepala-halaman">
+  <div>
+    <h1>Payroll from attendance to payslips</h1>
+    <p class="pengantar">Payroll software for HR teams managing monthly, daily, or shift employees, with overtime and deductions that change every month.</p>
+    <div class="aksi"><a class="tombol" href="kontak.html">Book a demo</a><a class="tautan" href="#lembur">Calculate overtime</a></div>
+  </div>
+  <img src="../gambar/foto/payroll-1600x1100.webp" srcset="../gambar/foto/payroll-900x619.webp 900w, ../gambar/foto/payroll-1600x1100.webp 1600w" sizes="(min-width: 64rem) 50vw, 100vw" alt="Three employees working on laptops in an office" width="1600" height="1100" fetchpriority="high">
+</section>
+<section class="wadah bagian">
+    <div class="kepala-bagian" data-muncul>
+      <h2>The payroll sequence each month</h2>
+      <p class="pengantar">Each step uses data from the step before, so HR does not retype anything.</p>
+    </div>
+    <p class="catatan draf-saja">This list is an example. Adjust it to the functions the application really has.</p>
+    <ol class="tahap">
+      <li><h3>Pull attendance data</h3><p class="redup">Present, on leave, sick, on annual leave, and late.</p></li>
+      <li><h3>Check overtime</h3><p class="redup">A supervisor approves overtime hours before they are calculated.</p></li>
+      <li><h3>Calculate allowances and deductions</h3><p class="redup">Including BPJS health insurance, BPJS employment insurance, and PPh 21 income tax.</p></li>
+      <li><h3>Approve and close the period</h3><p class="redup">Once closed, that month's figures cannot change without permission.</p></li>
+      <li><h3>Share payslips</h3><p class="redup">HR also receives a summary for payment and reporting.</p></li>
+    </ol>
+</section>
+<section class="bagian lembut" id="lembur">
+  <div class="wadah dua">
+    <div>
+      <h2>Calculate overtime with your own numbers</h2>
+      <p class="pengantar" style="margin-top:1rem">Follows Government Regulation PP 35 of 2021: the first hour is 1.5 times the hourly wage, and later hours are 2 times. The hourly wage is 1/173 of the monthly wage.</p>
+    </div>
+    <div class="simulasi" data-sim="lembur">
+        <div class="kepala-sim"><h3>Calculate workday overtime</h3><span class="label-contoh">Formula from PP 35 of 2021</span></div>
+        <div class="isian-sim">
+          <div>
+            <label for="upah">Monthly wage (Rp)</label>
+            <input id="upah" name="upah" type="text" inputmode="numeric" autocomplete="off" value="5,190,000" aria-describedby="salah-upah">
+            <p class="pesan-salah" id="salah-upah"></p>
+          </div>
+          <div>
+            <label for="jam">Overtime length: <output for="jam">3 hours</output></label>
+            <input id="jam" name="jam" type="range" min="1" max="4" step="1" value="3">
+          </div>
+        </div>
+        <p class="total"><span>Overtime pay</span><strong>Rp<span data-total>165,000</span></strong></p>
+        <table>
+          <thead><tr><th scope="col">Hour</th><th scope="col">Calculation</th><th scope="col" class="angka">Rupiah</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="label-contoh" style="margin-top:.875rem">Hourly wage Rp<span data-sejam>30,000</span>, which is 1/173 of the monthly wage. Applies to overtime on workdays.</p>
+      </div>
+  </div>
+</section>
+<section class="bagian">
+  <div class="wadah">
+    <h2>What it produces</h2>
+    <div class="fungsi">
+      <section>
+        <h3>For employees</h3>
+        <ul class="poin">
+        <li>Payslips per period</li>
+        <li>Overtime and deduction details</li>
+        </ul>
+      </section>
+      <section>
+        <h3>For HR and finance</h3>
+        <ul class="poin">
+        <li>Payroll summary per department</li>
+        <li>BPJS and PPh 21 summary</li>
+        <li>Salary payment list</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="penutup gelap">
+  <div class="teks">
+    <h2>Try it with your own pay components</h2>
+    <p class="pengantar">A demo is more useful when it uses cases from your own company.</p>
+    <h3 style="margin-top:2rem">What to prepare</h3>
+    <ul class="poin" style="margin-top:.75rem">
+        <li>List of current allowances and deductions</li>
+        <li>Company shift and overtime rules</li>
+        <li>One sample payslip with details masked</li>
+    </ul>
+    <div class="aksi"><a class="tombol" href="kontak.html">Book a demo</a></div>
+  </div>
+  <div class="gbr"><img src="../gambar/foto/gaji-1200x900.webp" srcset="../gambar/foto/gaji-700x525.webp 700w, ../gambar/foto/gaji-1200x900.webp 1200w" sizes="(min-width: 64rem) 50vw, 100vw" alt="" width="1200" height="900" loading="lazy"></div>
+</section>
+</main>
+<footer class="kaki">
+  <div class="wadah">
+    <div class="kolom">
+      <div>
+        <img src="../logo/ziknasoft-logo-biru.svg" alt="ZiknaSoft" width="217" height="44" loading="lazy">
+        <p class="redup">The software brand of<br>PT Laksana Digital Utama</p>
+      </div>
+      <nav aria-labelledby="kaki-aplikasi">
+        <h2 id="kaki-aplikasi">Applications</h2>
+        <ul>
+          <li><a href="kawasan-berikat.html">Bonded zone</a></li>
+          <li><a href="payroll.html">Payroll</a></li>
+          <li><a href="accounting.html">Accounting</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="kaki-perusahaan">
+        <h2 id="kaki-perusahaan">Company</h2>
+        <ul>
+          <li><a href="tentang.html">About us</a></li>
+          <li><a href="harga.html">Pricing</a></li>
+          <li><a href="kontak.html">Book a demo</a></li>
+        </ul>
+      </nav>
+      <div class="alamat">
+        <h2>Contact</h2>
+        <p>Gunung Putri, Bogor Regency, West Java 16962, Indonesia</p>
+        <ul><li><a href="tel:+6285144900141">0851-4490-0141</a></li><li><a href="mailto:laksanadigitalutama@gmail.com">laksanadigitalutama<wbr>@gmail.com</a></li></ul>
+      </div>
+    </div>
+    <div class="bawah">
+      <p>© 2026 PT Laksana Digital Utama</p>
+      <ul><li><a href="kebijakan-privasi.html">Privacy policy</a></li><li><a href="syarat-ketentuan.html">Terms and conditions</a></li></ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
