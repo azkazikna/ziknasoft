@@ -49,11 +49,12 @@ $('.bahasa').addEventListener('click', (e) => {
 
 const tahap = $('.tahap');
 const menuBagian = $('.menu-bagian .wadah'), tautBagian = $$('.menu-bagian a');
+const berdaftar = !!$('.berdaftar');
 let bagianAktif;
-/* Saat melompat antarbagian, kepala halaman tetap sembunyi supaya tidak menutup judul tujuan */
-let melompat = false;
-menuBagian?.addEventListener('click', () => { melompat = true; });
-for (const e of ['wheel', 'touchmove', 'keydown']) addEventListener(e, () => { melompat = false; }, { passive: true });
+/* Saat melompat antarbagian, kepala halaman tetap sembunyi supaya tidak menutup judul tujuan, dan tautan yang diklik tetap aktif */
+let melompat = null;
+menuBagian?.addEventListener('click', (e) => { melompat = e.target.closest('a'); });
+for (const e of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(e, () => { melompat = null; }, { passive: true });
 let yLalu = scrollY;
 function saatGulir() {
   const y = scrollY;
@@ -64,7 +65,10 @@ function saatGulir() {
   }
   if (menuBagian) {
     const bawah = innerHeight + y >= akar.scrollHeight - 2;
-    const ini = tautBagian.findLast((a) => bawah || $(a.hash).getBoundingClientRect().top < innerHeight * 0.35);
+    /* Bagian di halaman berdaftar pendek-pendek, jadi batasnya dekat tepi atas */
+    const batas = berdaftar ? 128 : innerHeight * 0.35;
+    const ini = melompat ?? tautBagian.findLast((a) => bawah || $(a.hash).getBoundingClientRect().top < batas)
+      ?? (berdaftar ? tautBagian[0] : undefined);
     if (ini !== bagianAktif) {
       bagianAktif?.removeAttribute('aria-current');
       ini?.setAttribute('aria-current', 'true');

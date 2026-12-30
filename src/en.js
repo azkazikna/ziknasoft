@@ -20,7 +20,7 @@ const hasil = halaman.map((f) => buang(fs.readFileSync(f, 'utf8'))
   .replace('<html lang="id">', '<html lang="en">')
   .replace(/(<script[^>]*)?>([^<>]+)(?=<)/g, (semua, skrip, t) => skrip ? semua : '>' + terjemah(t))
   .replace(/( (?:alt|aria-label|data-salah|data-l|value(?=="[\d.]+"))="|name="description" content=")([^"]+)/g, (_, a, t) => a + terjemah(t))
-  .replace(/((?:href|src)="|[ ,]?srcset="|w, )(?=(?:style\.css|js|logo|gambar|huruf|aturan)\b)/g, '$1../')
+  .replace(/((?:href|src)="|[ ,]?srcset="|w, )(?=(?:style\.css|js|logo|gambar|huruf|aturan|dokumen)\b)/g, '$1../')
   .replace('<!doctype html>', `<!doctype html>\n<!-- Dibuat otomatis dari ../${f}. Ubah halaman itu dan src/en.json, lalu jalankan: npm run build -->`));
 
 if (belum.size) {
