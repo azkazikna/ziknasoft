@@ -2,7 +2,7 @@
   "name": "ziknasoft-web",
   "private": true,
   "type": "module",
-  "homepage": "",
+  "homepage": "https://ziknasoft.com",
   "scripts": {
     "build": "esbuild src/situs.js src/adegan.js --bundle --minify --format=iife --target=es2022 --outdir=js && node src/en.js && node src/seo.js",
     "test": "node --test \"src/*.test.js\""

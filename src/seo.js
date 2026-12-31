@@ -31,6 +31,7 @@ export function blokSeo(html, file, en, situs) {
     m('keywords', kunci[+en]), m('author', PT), m('application-name', MEREK), m('apple-mobile-web-app-title', MEREK),
     m('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
     `<link rel="icon" href="${naik}favicon.ico" sizes="48x48">`,
+    `<link rel="icon" href="${naik}logo/ikon-512.png" type="image/png" sizes="512x512">`,
     `<link rel="apple-touch-icon" href="${naik}logo/ikon-180.png">`,
     og('type', 'website'), og('site_name', MEREK), og('title', judul), og('description', uraian),
     og('locale', en ? 'en_US' : 'id_ID'), og('locale:alternate', en ? 'id_ID' : 'en_US'),

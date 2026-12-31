@@ -1,5 +1,6 @@
 import Lenis from 'lenis';
 import { INGGRIS, jurnal, lembur } from './hitung.js';
+import { catat, pasangAnalitik } from './analitik.js';
 
 const $ = (s, i = document) => i.querySelector(s);
 const $$ = (s, i = document) => [...i.querySelectorAll(s)];
@@ -9,6 +10,8 @@ const inggris = akar.lang === 'en';
 const angka = (n) => n.toLocaleString(inggris ? 'en-US' : 'id-ID');
 const pilihBahasa = (id, en) => inggris ? en : id;
 const nama = (teks) => inggris ? INGGRIS[teks] : teks;
+
+pasangAnalitik(pilihBahasa);
 
 if (!tenang) new Lenis({ autoRaf: true, anchors: true, lerp: 0.12 });
 
@@ -23,7 +26,7 @@ function aturMenu(buka) {
   menu.classList.toggle('terbuka', buka);
   tombolMenu.setAttribute('aria-expanded', buka);
   /* Selama menu menutupi layar, isi di belakangnya tidak bisa difokus */
-  for (const el of $$('.lewati, .logo, main, footer')) el.inert = buka;
+  for (const el of $$('.lewati, .izin, .logo, main, footer')) el.inert = buka;
   if (!buka) aturGrup(false);
 }
 tombolMenu.addEventListener('click', () => aturMenu(!menuTerbuka()));
@@ -247,5 +250,6 @@ form?.addEventListener('submit', (e) => {
     `${pilihBahasa('Aplikasi', 'Application')}: ${d.get('aplikasi')}`,
     d.get('catatan') && `${pilihBahasa('Catatan', 'Notes')}: ${d.get('catatan')}`,
   ].filter(Boolean).join('\n');
+  catat('kirim_formulir_demo');
   location.href = `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
 });
